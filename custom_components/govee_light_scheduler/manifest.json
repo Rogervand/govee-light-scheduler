@@ -1,0 +1,13 @@
+{
+  "domain": "govee_light_scheduler",
+  "name": "Govee Light Scheduler",
+  "after_dependencies": ["calendar", "google", "sun"],
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/OWNER/REPO",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/OWNER/REPO/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

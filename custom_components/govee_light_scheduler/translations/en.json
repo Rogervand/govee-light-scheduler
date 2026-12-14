@@ -1,0 +1,114 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Govee API key",
+        "description": "Get a key in the Govee Home app: Profile → Settings → Apply for API Key.",
+        "data": { "api_key": "API key" }
+      },
+      "device": {
+        "title": "Choose the lights",
+        "data": { "device": "Device" }
+      },
+      "defaults": {
+        "title": "Defaults",
+        "description": "Used on nights with no matching calendar event. Times can be HH:MM (24-hour), sunset, sunrise, or an offset in minutes such as sunset-15 or sunrise+30. An off time earlier than the on time means the next morning.",
+        "data": {
+          "calendar_entity": "Event calendar",
+          "default_snapshot": "Default snapshot",
+          "default_on_time": "Default on time",
+          "default_off_time": "Default off time"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Govee rejected that API key.",
+      "cannot_connect": "Could not reach Govee. Try again in a minute.",
+      "invalid_time": "Use HH:MM, sunset, sunrise, or an offset like sunset-15."
+    },
+    "abort": {
+      "already_configured": "These lights are already set up.",
+      "no_devices": "No device on this Govee account has saved snapshots. Save a snapshot in the Govee app first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Govee Light Scheduler",
+        "menu_options": {
+          "defaults": "Defaults (calendar, snapshot, times)",
+          "add_rule": "Add an event rule",
+          "edit_rule": "Edit an event rule",
+          "delete_rule": "Delete event rules"
+        }
+      },
+      "defaults": {
+        "title": "Defaults",
+        "description": "Used on nights with no matching calendar event. Times can be HH:MM (24-hour), sunset, sunrise, or an offset in minutes such as sunset-15 or sunrise+30.",
+        "data": {
+          "calendar_entity": "Event calendar",
+          "default_snapshot": "Default snapshot",
+          "default_on_time": "Default on time",
+          "default_off_time": "Default off time"
+        }
+      },
+      "add_rule": {
+        "title": "Add an event rule",
+        "description": "A rule applies to every calendar event whose title contains the match text (not case sensitive). When several apply on one night, the lowest priority number wins; on a tie, the shorter display wins. Leave a time blank to use the default.",
+        "data": {
+          "match": "Event title contains",
+          "snapshot": "Snapshot",
+          "days_before": "Days before the event",
+          "days_after": "Days after the event",
+          "priority": "Priority (1 wins over 100)",
+          "on_time": "On time",
+          "off_time": "Off time"
+        }
+      },
+      "edit_rule": {
+        "title": "Edit an event rule",
+        "data": { "id": "Rule" }
+      },
+      "edit_rule_form": {
+        "title": "Edit an event rule",
+        "description": "Leave a time blank to use the default.",
+        "data": {
+          "match": "Event title contains",
+          "snapshot": "Snapshot",
+          "days_before": "Days before the event",
+          "days_after": "Days after the event",
+          "priority": "Priority (1 wins over 100)",
+          "on_time": "On time",
+          "off_time": "Off time"
+        }
+      },
+      "delete_rule": {
+        "title": "Delete event rules",
+        "data": { "rules": "Rules to delete" }
+      }
+    },
+    "error": {
+      "invalid_time": "Use HH:MM, sunset, sunrise, or an offset like sunset-15.",
+      "empty_match": "Enter the text to look for in event titles."
+    },
+    "abort": {
+      "rule_not_found": "That rule no longer exists."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "event": { "name": "Tonight's event" },
+      "snapshot": { "name": "Tonight's snapshot" },
+      "on_time": { "name": "Lights on" },
+      "off_time": { "name": "Lights off" }
+    },
+    "button": {
+      "apply_now": { "name": "Apply tonight's snapshot" },
+      "lights_off": { "name": "Turn lights off" },
+      "refresh": { "name": "Refresh snapshots and calendar" }
+    },
+    "switch": {
+      "schedule": { "name": "Automatic schedule" }
+    }
+  }
+}
