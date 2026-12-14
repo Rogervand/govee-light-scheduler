@@ -340,3 +340,20 @@ async def test_setup_retries_when_govee_down(hass, setup_hass, govee):
     entry.add_to_hass(hass)
     await hass.config_entries.async_setup(entry.entry_id)
     assert entry.state is config_entries.ConfigEntryState.SETUP_RETRY
+
+
+async def test_rules_sensor(hass, setup_hass, govee, freezer):
+    freezer.move_to(datetime(2026, 10, 20, 10, 0, tzinfo=TZ))
+    rules = [*RULES, dict(RULES[0], id="x", match="Easter", snapshot="Gone", priority=5)]
+    entry = make_entry(rules)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    state = hass.states.get("sensor.eave_lights_rules")
+    assert state.state == "3"
+    listed = state.attributes["rules"]
+    assert [r["match"] for r in listed] == ["Easter", "Halloween", "Lions"]  # by priority
+    assert listed[0]["snapshot_in_govee"] is False
+    assert listed[2]["on_time"] == "19:00" and listed[2]["off_time"] == "01:00"
+    assert state.attributes["default_snapshot"] == "Warm White"
+    assert state.attributes["calendar"] == "calendar.light_control"

@@ -4,11 +4,15 @@
       "user": {
         "title": "Govee API key",
         "description": "Get a key in the Govee Home app: Profile → Settings → Apply for API Key.",
-        "data": { "api_key": "API key" }
+        "data": {
+          "api_key": "API key"
+        }
       },
       "device": {
         "title": "Choose the lights",
-        "data": { "device": "Device" }
+        "data": {
+          "device": "Device"
+        }
       },
       "defaults": {
         "title": "Defaults",
@@ -67,7 +71,9 @@
       },
       "edit_rule": {
         "title": "Edit an event rule",
-        "data": { "id": "Rule" }
+        "data": {
+          "id": "Rule"
+        }
       },
       "edit_rule_form": {
         "title": "Edit an event rule",
@@ -84,7 +90,9 @@
       },
       "delete_rule": {
         "title": "Delete event rules",
-        "data": { "rules": "Rules to delete" }
+        "data": {
+          "rules": "Rules to delete"
+        }
       }
     },
     "error": {
@@ -97,18 +105,37 @@
   },
   "entity": {
     "sensor": {
-      "event": { "name": "Tonight's event" },
-      "snapshot": { "name": "Tonight's snapshot" },
-      "on_time": { "name": "Lights on" },
-      "off_time": { "name": "Lights off" }
+      "event": {
+        "name": "Tonight's event"
+      },
+      "snapshot": {
+        "name": "Tonight's snapshot"
+      },
+      "on_time": {
+        "name": "Lights on"
+      },
+      "off_time": {
+        "name": "Lights off"
+      },
+      "rules": {
+        "name": "Rules"
+      }
     },
     "button": {
-      "apply_now": { "name": "Apply tonight's snapshot" },
-      "lights_off": { "name": "Turn lights off" },
-      "refresh": { "name": "Refresh snapshots and calendar" }
+      "apply_now": {
+        "name": "Apply tonight's snapshot"
+      },
+      "lights_off": {
+        "name": "Turn lights off"
+      },
+      "refresh": {
+        "name": "Refresh snapshots and calendar"
+      }
     },
     "switch": {
-      "schedule": { "name": "Automatic schedule" }
+      "schedule": {
+        "name": "Automatic schedule"
+      }
     }
   }
 }

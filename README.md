@@ -45,10 +45,32 @@ Rules are stored by snapshot name. If you rename or delete a snapshot in the Gov
 | Tonight's event | The calendar event in control tonight, or `Default`. Attributes show the rule, priority, last action and last error. |
 | Tonight's snapshot | The snapshot that will be used. |
 | Lights on / Lights off | When the lights switch on and off tonight. |
+| Rules | Number of rules. The `rules` attribute lists every rule (sorted by priority) and whether its snapshot still exists in Govee; other attributes show the calendar and defaults. |
 | Automatic schedule | Turn off to stop the scheduled on/off actions. The buttons still work. |
 | Apply tonight's snapshot | Turns the lights on now with tonight's snapshot. |
 | Turn lights off | Turns the lights off now. |
 | Refresh snapshots and calendar | Re-reads snapshots from Govee and re-plans tonight. |
+
+## Show all rules on a dashboard
+
+Add a Markdown card:
+
+```yaml
+type: markdown
+title: Light rules
+content: >
+  | Event | Snapshot | Before | After | Priority | On | Off |
+  |---|---|---|---|---|---|---|
+  {% for r in state_attr('sensor.eave_lights_rules', 'rules') -%}
+  | {{ r.match }} | {{ r.snapshot }}{{ ' ⚠️' if r.snapshot_in_govee == false }} | {{ r.days_before }} | {{ r.days_after }} | {{ r.priority }} | {{ r.on_time or 'default' }} | {{ r.off_time or 'default' }} |
+  {% endfor %}
+
+  Default: {{ state_attr('sensor.eave_lights_rules', 'default_snapshot') }},
+  {{ state_attr('sensor.eave_lights_rules', 'default_on_time') }} to
+  {{ state_attr('sensor.eave_lights_rules', 'default_off_time') }}
+```
+
+Replace `sensor.eave_lights_rules` if your device has a different name. ⚠️ marks a snapshot that no longer exists in Govee.
 
 ## How the schedule runs
 

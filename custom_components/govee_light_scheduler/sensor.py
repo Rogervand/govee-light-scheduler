@@ -25,6 +25,7 @@ async def async_setup_entry(
             SnapshotSensor(scheduler, entry, "snapshot"),
             TimeSensor(scheduler, entry, "on_time", "on_at"),
             TimeSensor(scheduler, entry, "off_time", "off_at"),
+            RulesSensor(scheduler, entry, "rules"),
         ]
     )
 
@@ -88,3 +89,38 @@ class TimeSensor(SchedulerEntity, SensorEntity):
     def native_value(self) -> datetime | None:
         current = self.scheduler.current
         return getattr(current, self._field) if current else None
+
+
+class RulesSensor(SchedulerEntity, SensorEntity):
+    """Number of event rules; the full list and the defaults are in the attributes."""
+
+    _attr_native_unit_of_measurement = "rules"
+
+    @property
+    def native_value(self) -> int:
+        return len(self.scheduler.rules)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        rules = sorted(self.scheduler.rules, key=lambda r: (r.priority, r.match.casefold()))
+        return {
+            "rules": [
+                {
+                    "match": r.match,
+                    "snapshot": r.snapshot,
+                    "days_before": r.days_before,
+                    "days_after": r.days_after,
+                    "priority": r.priority,
+                    "on_time": r.on_time,
+                    "off_time": r.off_time,
+                    "snapshot_in_govee": r.snapshot in self.scheduler.snapshots
+                    if self.scheduler.snapshots
+                    else None,
+                }
+                for r in rules
+            ],
+            "calendar": self.scheduler.calendar_entity,
+            "default_snapshot": self.scheduler.default_snapshot,
+            "default_on_time": self.scheduler.default_on,
+            "default_off_time": self.scheduler.default_off,
+        }
